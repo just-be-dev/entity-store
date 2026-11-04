@@ -1,5 +1,7 @@
+import * as Frame from "@just-be/hub-app/Frame";
 import { Runtime } from "foldkit";
 import { followWithinBase } from "./basePath.ts";
+import { pageCapabilities } from "./capabilities.ts";
 import { init, Message, Model, update, view } from "./main.ts";
 import { subscriptions } from "./subscription.ts";
 import "@fontsource-variable/inter";
@@ -21,3 +23,6 @@ const application = Runtime.makeApplication({
 });
 
 Runtime.run(application);
+
+// The app's sections for the hub's rail and assistant; nothing happens outside the hub's frame.
+Frame.serve(pageCapabilities);
