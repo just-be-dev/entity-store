@@ -319,7 +319,7 @@ describe("the edge's import graph", () => {
 
   it("keeps agents' bindings in the plan-time module the stack imports", async () => {
     const { packages } = await runtimeImports("hub-bindings.ts");
-    expect(packages).toContain("alchemy/Cloudflare");
+    expect(packages).toContain("@alchemy.run/cloudflare");
     const stack = await readFile(resolve(here, "stack.ts"), "utf8");
     expect(stack).toContain('from "./hub-bindings.ts"');
   });

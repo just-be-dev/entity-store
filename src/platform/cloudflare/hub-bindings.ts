@@ -5,7 +5,7 @@
  * Plan time only: stack.ts imports this, never the edge, so the edge's import graph has no
  * Alchemy (which breaks the App Worker under `alchemy dev`).
  */
-import * as Cloudflare from "alchemy/Cloudflare";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import type * as Effect from "effect/Effect";
 
 const AGENTS_STACK = "cfp";

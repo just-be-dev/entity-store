@@ -55,13 +55,13 @@ mise run dev
 
 ## Patches
 
-Under `alchemy dev`, Cloudflare's Vite upgrade listener interferes with Foldkit's DevTools relay on Vite's HTTP server. One patch moves the relay to its own token-protected loopback listener. The other adds backoff when a connection closes right after opening, in both MCP client entry points. The Vite patch also adapts UUID generation to Effect 4.0.4. See [patches/README.md](../patches/README.md).
+There are no dependency patches at the moment. The Foldkit DevTools relay patches were dropped with Foldkit `0.170.0`, which fixed the problems upstream. See [patches/README.md](../patches/README.md).
 
 Edit patches with `mise run patch <package>` and `mise run patch:commit <package>`, and document the symptom, cause, fix, and when to remove it. After an upgrade, check whether each patch is still needed and run a browser-connected DevTools session under `alchemy dev`; a clean install doesn't prove the relay is stable. Keep the relay on loopback with its token.
 
-Effect and its platform packages are aligned at `4.0.4` through exact overrides. Foldkit `0.168.0`, its tools, and the Effect lint wrapper still declare `4.0.0` dependencies or peers; the overrides keep one Effect instance and matching platform APIs. Recheck these overrides against upstream declarations on every upgrade and verify the native Workers and browser runtime together.
+Effect and its platform packages are aligned at `4.1.3` through exact overrides. Alchemy `2.0.0-beta.85` (`alchemy`, `@alchemy.run/cloudflare`) needs Effect `^4.1`, and Foldkit `0.170.0` and its tools declare `~4.1.0`; the Effect lint wrapper still declares `4.0.0`. The overrides keep one Effect instance and matching platform APIs. `@distilled.cloud/cloudflare` (used directly by `access.ts`) stays at the version `@alchemy.run/cloudflare` depends on, so its `Credentials` service is the one the Cloudflare providers supply. Recheck these overrides against upstream declarations on every upgrade and verify the native Workers and browser runtime together.
 
-`@effect/vitest` is pinned at `4.0.4` to match Effect, with Vitest `5.0.4` satisfying its peer dependency. Use the stable package versions here rather than the older beta installation command in the Effect Solutions guide. Bun still installs dependencies and runs project scripts; Vitest runs the tests on the pinned Node.js runtime.
+`@effect/vitest` is pinned at `4.1.3` to match Effect, with Vitest `5.0.4` satisfying its peer dependency. Use the stable package versions here rather than the older beta installation command in the Effect Solutions guide. Bun still installs dependencies and runs project scripts; Vitest runs the tests on the pinned Node.js runtime.
 
 Agents' required MCP peers (`@modelcontextprotocol/client`, `@modelcontextprotocol/server`, and `@modelcontextprotocol/sdk`) are explicit exact dependencies. Foldkit DevTools keeps its own SDK version, as required by its package.
 

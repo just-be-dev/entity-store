@@ -10,7 +10,7 @@
  * deployed stages: `alchemy dev` declares no hub refs. The edge never imports it (hub.test.ts).
  */
 import * as Alchemy from "alchemy";
-import * as Cloudflare from "alchemy/Cloudflare";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 
 /** The hub's Alchemy stack name. */
 export const HUB_STACK = "hub";

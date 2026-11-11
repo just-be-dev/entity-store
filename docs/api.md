@@ -366,7 +366,7 @@ In this sketch, `ChangeEvent` is the type above and `handleChange` is the consum
 
 ```ts
 import * as Alchemy from "alchemy";
-import * as Cloudflare from "alchemy/Cloudflare";
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
@@ -415,7 +415,7 @@ export default class Automations extends Cloudflare.Worker<Automations>()(
   resources, so test against stubs, or against a deployed stage you're
   allowed to use. entity-store's local queue accepts and drops messages
   while nothing consumes it.
-- This wiring follows Alchemy 2.0.0-beta.83's source. It hasn't been
+- This wiring follows Alchemy 2.0.0-beta.85's source (`@alchemy.run/cloudflare`). It hasn't been
   deployed across two stacks yet.
 
 ## Indexes
