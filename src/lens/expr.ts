@@ -704,12 +704,10 @@ const get = (target: Value, key: Value): Value => {
 };
 
 const compare = (op: "<" | "<=" | ">" | ">=", a: Value, b: Value): boolean => {
-  if (
-    !(
-      (typeof a === "number" && typeof b === "number") ||
-      (typeof a === "string" && typeof b === "string")
-    )
-  ) {
+  if (!(
+    (typeof a === "number" && typeof b === "number") ||
+    (typeof a === "string" && typeof b === "string")
+  )) {
     throw new ExprError(`Can't compare ${typeOf(a)} ${op} ${typeOf(b)}`);
   }
   switch (op) {
