@@ -29,7 +29,7 @@ Effect 4 is a stable release; older guides that call it a pre-release are out of
 - `tsconfig.json`: strict mode, `noUncheckedIndexedAccess`, bundler resolution, preserved modules, `verbatimModuleSyntax`, and the Effect language-service plugin. Browser, Worker, and Bun types are all loaded; the boundary test keeps native globals out of backend domains.
 - Language-service overrides allow the unstable `effect/http` module only in HTTP, UI command, and platform API files, and `@effect/vitest` only in test files. The HTTP test permits both. `effect-oxlint` is allowed as a duplicate Effect consumer. Add narrow per-file exceptions for other unstable APIs as you use them.
 - `vite.config.ts`: the `foldkit()` and Tailwind plugins, UI entry optimization, the `@/` alias, Effect/Foldkit deduplication, and a watch exclusion for `.alchemy/`. Alchemy adds its Cloudflare integration on top for dev and deploy. `mise run build` checks the UI bundle locally.
-- `oxlint.config.ts`: loads the Effect and Foldkit plugins, turns on three Effect error rules everywhere, and applies Foldkit's architecture rules to `src/ui/**/*.ts`.
+- `oxlint.config.ts`: loads the Effect (`@enfect/oxlint`) and Foldkit plugins, turns on three Effect error rules everywhere, and applies Foldkit's architecture rules to `src/ui/**/*.ts`.
 - `components.json`: foldcn registry and UI aliases for the shadcn CLI, pointing at `src/ui/styles.css`.
 - `.mcp.json`: runs the `@foldkit/devtools-mcp` server with Bun. The tools inspect a running app's Model and Messages and support time travel during local development.
 - `public/_headers`: CSP and `nosniff` for static assets. Fonts and scripts are same-origin.
@@ -59,13 +59,13 @@ There are no dependency patches at the moment. The Foldkit DevTools relay patche
 
 Edit patches with `mise run patch <package>` and `mise run patch:commit <package>`, and document the symptom, cause, fix, and when to remove it. After an upgrade, check whether each patch is still needed and run a browser-connected DevTools session under `alchemy dev`; a clean install doesn't prove the relay is stable. Keep the relay on loopback with its token.
 
-Effect and its platform packages are aligned at `4.1.3` through exact overrides. Alchemy `2.0.0-beta.85` (`alchemy`, `@alchemy.run/cloudflare`) needs Effect `^4.1`, and Foldkit `0.170.0` and its tools declare `~4.1.0`; the Effect lint wrapper still declares `4.0.0`. The overrides keep one Effect instance and matching platform APIs. `@distilled.cloud/cloudflare` (used directly by `access.ts`) stays at the version `@alchemy.run/cloudflare` depends on, so its `Credentials` service is the one the Cloudflare providers supply. Recheck these overrides against upstream declarations on every upgrade and verify the native Workers and browser runtime together.
+Effect and its platform packages are aligned at `4.2.1` through exact overrides. Alchemy `2.0.0-beta.88` (`alchemy`, `@alchemy.run/cloudflare`, and `@alchemy.run/frontend-frameworks`, an exact peer it needs at the same beta) declares Effect `~4.2.0`. Foldkit `0.171.1` and its tools still declare `~4.1.0`, so they run on Effect 4.2 through the overrides; `@enfect/oxlint` depends on Effect `4.1.7` and the `effect-oxlint` wrapper still declares `4.0.0`. The overrides keep one Effect instance and matching platform APIs. `@distilled.cloud/cloudflare` (used directly by `access.ts`) stays at the version `@alchemy.run/cloudflare` depends on, so its `Credentials` service is the one the Cloudflare providers supply. Recheck these overrides against upstream declarations on every upgrade and verify the native Workers and browser runtime together.
 
-`@effect/vitest` is pinned at `4.1.3` to match Effect, with Vitest `5.0.4` satisfying its peer dependency. Use the stable package versions here rather than the older beta installation command in the Effect Solutions guide. Bun still installs dependencies and runs project scripts; Vitest runs the tests on the pinned Node.js runtime.
+`@effect/vitest` is pinned at `4.2.1` to match Effect, with Vitest `5.1.2` satisfying its peer dependency. Use the stable package versions here rather than the older beta installation command in the Effect Solutions guide. Bun still installs dependencies and runs project scripts; Vitest runs the tests on the pinned Node.js runtime.
 
-Agents' required MCP peers (`@modelcontextprotocol/client`, `@modelcontextprotocol/server`, and `@modelcontextprotocol/sdk`) are explicit exact dependencies. Foldkit DevTools keeps its own SDK version, as required by its package.
+Agents' required MCP peers (`@modelcontextprotocol/client`, `@modelcontextprotocol/server`, and `@modelcontextprotocol/sdk`) are explicit exact dependencies at the versions `agents` pins (`2.4.0`, `2.4.0`, `1.32.2` for `agents` `0.37.1`), not npm's latest. Foldkit DevTools keeps its own SDK version, as required by its package.
 
-The workerd override is `1.20261014.1`; Alchemy's Cloudflare runtime currently pins an older build. Revisit the override whenever you upgrade Alchemy and smoke-test both local Workers.
+The workerd override is `1.20261217.1`; Alchemy's Cloudflare runtime (`2.0.0-beta.88`) currently pins an older build (`1.20261117.1`). Revisit the override whenever you upgrade Alchemy and smoke-test both local Workers.
 
 ## AI and durable workflows
 
